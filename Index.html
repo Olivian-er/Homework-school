@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sketch Web</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="viewport">
+  <div class="fade top"></div>
+
+  <div class="timeline">
+    <section class="section image-section">
+      <img src="./Assets/ageantigua.png" alt="Imagen" class="node-age-image">
+      <button class="img-btn" style='background-image: url("./Assets/acientage-logo.png");'>Edad antigua</button>
+    </section>
+
+    <section class="section image-section">
+        <img src="./Assets/agmedia.png" alt="Imagen" class="node-age-image">
+      <button class="img-btn" style='background-image: url("./Assets/midage-logo.png");'>Edad media</button>
+    </section>
+
+    <section class="section image-section">
+      <img src="./Assets/agemoderna.png" alt="Imagen" class="node-age-image">
+      <button class="img-btn" style='background-image: url("./Assets/modernage-logo.png");'>Edad moderna</button>
+    </section>
+
+    <section class="section image-section">
+      <img src="./Assets/agecontemporanea.png" alt="Imagen" class="node-age-image">
+      <button class="img-btn" style='background-image: url("./Assets/newage-logo.png");'>Edad contemporánea</button>
+    </section>
+  </div>
+
+  <div class="fade bottom"></div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <button id="closeModal" class="close-btn">Cerrar</button>
+
+<div class="modal-header">
+  <h2 id="modal-title"></h2>
+</div>
+
+<!-- CONTENEDOR FLEX DE AVANCES -->
+<div class="advances-container">
+
+  <!-- AVANCE CIENTÍFICO -->
+  <div class="advance-card">
+    <div class="advance-text">
+      <h3>Avance científico:</h3>
+      <p id="scientific-text-1">Qué, quién, para qué</p>
+      <p id="scientific-text-2"></p>
+    </div>
+    <div class="advance-image">
+      <img id="scientific-img" src="" alt="">
+    </div>
+  </div>
+
+  <!-- AVANCE TECNOLÓGICO -->
+  <div class="advance-card">
+    <div class="advance-text">
+      <h3>Avance tecnológico:</h3>
+      <p id="tech-text-1">Qué, quién, para qué</p>
+      <p id="tech-text-2"></p>
+    </div>
+    <div class="advance-image">
+      <img id="tech-img" src="" alt="">
+    </div>
+  </div>
+
+</div>
+
+<!-- USO EN LA ACTUALIDAD -->
+<div class="current-use">
+  <article>
+    <h3 class="h3-outtexts">Uso en la actualidad:</h3>
+    <p id="current-use-1"></p>
+  </article>
+
+  <article>
+    <h3 class="h3-outtexts">Importancia en mi comunidad:</h3>
+    <p id="current-use-2"></p>
+  </article>
+</div>
+  </div>
+</div>
+
+<script src="functions.js"></script>
+</body>
+</html>

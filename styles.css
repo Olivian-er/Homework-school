@@ -1,0 +1,284 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  overflow: hidden;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+}
+
+.viewport {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+}
+
+.timeline {
+  display: flex;
+  justify-content: center;
+  width: min-content;
+  height: 100%;
+  margin: auto;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+/* Secciones */
+.section {
+  min-width: 300px;
+  height: 100%;
+  border-left: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Línea central */
+.section::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #fff;
+  z-index: 1;
+}
+
+/* Sección con imagen */
+.node-age-image {
+  height: 100%;
+  width: 100%;
+  object-fit: 0 100;
+  position: absolute;
+  opacity: 0.9;
+}
+
+.image-section {
+  justify-content: flex-end;
+  padding-right: 40px;
+}
+
+.image-section img {
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  right: 0;
+  opacity: 0.9;
+}
+
+.img-btn {
+  z-index: 3;
+  padding: 20px 20px;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px #111;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Fades */
+.fade {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.fade.top {
+  top: 0;
+  background: linear-gradient(to bottom, #000, transparent);
+}
+
+.fade.bottom {
+  bottom: 0;
+  background: linear-gradient(to top, #000, transparent);
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #111;
+  color: white;
+  width: max-content;
+  padding: 30px;
+  position: relative;
+  border-radius: 10px;
+}
+
+/* Botón cerrar */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: white;
+  color: black;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+/* CONTENEDOR DE AVANCES */
+.advances-container {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+/* TARJETA */
+.advance-card {
+  flex: 1;
+  background: #333;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+
+  box-shadow: 0 0 10px rgba(255,255,255,0.15);
+}
+
+/* TEXTO */
+.advance-text h3 {
+  margin-bottom: 10px;
+}
+
+.advance-text p {
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+#scientific-text-1, #tech-text-1 {
+  color: #a0b3ef;
+  font-style: italic;
+}
+
+.h3-outtexts {
+  color: #a0b3ef;
+  font-style: italic;
+}
+
+/* IMAGEN */
+.advance-image img {
+  width: 120px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* USO EN LA ACTUALIDAD */
+.current-use {
+  display: flex;
+  gap: 30px;
+}
+
+.current-use article {
+  flex: 1;
+}
+
+.current-use p {
+  margin-top: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+}
+
+/* ANIMACIÓN DE APARICIÓN DEL MODAL */
+#modal {
+  animation: modalFadeIn 1.3s ease forwards;
+}
+
+@keyframes modalFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* ANIMACIONES DE IMAGEN (AJUSTADAS) */
+.image-animate-up {
+  animation: imageUp 2s ease forwards;
+}
+
+.image-animate-down {
+  animation: imageDown 2s ease forwards;
+}
+
+@keyframes imageUp {
+  0% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-90px);
+    opacity: 0;
+  }
+}
+
+@keyframes imageDown {
+  0% {
+    transform: translateY(-90px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+}
+
+
+/* CONTENEDOR DE IMAGEN EN AVANCES */
+.advance-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.advance-image img {
+  width: 15rem;
+  height: 15rem;
+  object-fit: cover center;
+}
